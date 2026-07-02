@@ -111,7 +111,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
   const [prompt, setPrompt] = useState("");
   const [aspectRatio, setAspectRatio] = useState("1:1");
   const [style, setStyle] = useState("default");
-  const [optimize, setOptimize] = useState(true);
+  const [optimize, setOptimize] = useState(false);
   const [seed, setSeed] = useState<string>("");
   const [showAdvanced, setShowAdvanced] = useState(false);
 
@@ -159,7 +159,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
           <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
             画幅比例
           </label>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-1.5">
             {ASPECT_RATIOS.map((item) => (
               <button
                 key={item.id}
@@ -167,7 +167,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
                 onClick={() => setAspectRatio(item.id)}
                 disabled={isGenerating}
                 className={cn(
-                  "flex min-h-[46px] items-center gap-2 rounded-lg border p-2 text-left transition hover:bg-slate-50 dark:hover:bg-white/5 sm:min-h-[36px] sm:p-1.5",
+                  "flex min-h-[46px] items-center gap-2 rounded-lg border p-2 text-left transition hover:bg-slate-50 dark:hover:bg-white/5 sm:min-h-[36px] sm:flex-col sm:justify-center sm:gap-1 sm:p-1 sm:text-center",
                   aspectRatio === item.id
                     ? "border-brand-500 bg-brand-50/50 text-brand-700 dark:border-brand-400 dark:bg-brand-950/20 dark:text-brand-300"
                     : "border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-slate-900 dark:text-slate-400"
@@ -175,12 +175,13 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
               >
                 <span className={cn(
                   "flex-shrink-0",
-                  aspectRatio === item.id ? "text-brand-600 dark:text-brand-400" : "text-slate-400"
+                  aspectRatio === item.id ? "text-brand-600 dark:text-brand-400" : "text-slate-400",
+                  "sm:scale-90"
                 )}>
                   {item.icon}
                 </span>
                 <div className="min-w-0">
-                  <div className="truncate text-[11px] font-medium leading-none sm:text-[10px] sm:leading-tight">{item.label}</div>
+                  <div className="truncate text-[11px] font-medium leading-none sm:text-[9px] sm:leading-none">{item.id}</div>
                   <div className="mt-1 text-[9px] text-slate-400 leading-none sm:hidden">{item.desc}</div>
                 </div>
               </button>
@@ -193,7 +194,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
           <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
             艺术风格
           </label>
-          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-1 sm:overflow-visible sm:px-0 sm:pb-0">
+          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-none sm:mx-0 sm:overflow-x-auto sm:px-0 sm:pb-1">
             {STYLE_PRESETS.map((item) => (
               <button
                 key={item.id}
@@ -201,7 +202,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
                 onClick={() => setStyle(item.id)}
                 disabled={isGenerating}
                 className={cn(
-                  "flex min-h-[66px] min-w-[88px] flex-col items-center justify-center rounded-lg border px-2 py-1.5 text-center transition hover:bg-slate-50 dark:hover:bg-white/5 sm:min-h-[38px] sm:min-w-0 sm:py-1",
+                  "flex min-h-[66px] min-w-[88px] flex-col items-center justify-center rounded-lg border px-2 py-1.5 text-center transition hover:bg-slate-50 dark:hover:bg-white/5 sm:min-h-[42px] sm:min-w-[76px] sm:py-1",
                   style === item.id
                     ? "border-brand-500 bg-brand-50/50 text-brand-700 dark:border-brand-400 dark:bg-brand-950/20 dark:text-brand-300"
                     : "border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-slate-900 dark:text-slate-400"
