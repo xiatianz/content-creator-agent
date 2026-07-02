@@ -167,7 +167,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
                 onClick={() => setAspectRatio(item.id)}
                 disabled={isGenerating}
                 className={cn(
-                  "flex min-h-[54px] items-center gap-2 rounded-lg border p-2 text-left transition hover:bg-slate-50 dark:hover:bg-white/5",
+                  "flex min-h-[46px] items-center gap-2 rounded-lg border p-2 text-left transition hover:bg-slate-50 dark:hover:bg-white/5 sm:min-h-[42px]",
                   aspectRatio === item.id
                     ? "border-brand-500 bg-brand-50/50 text-brand-700 dark:border-brand-400 dark:bg-brand-950/20 dark:text-brand-300"
                     : "border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-slate-900 dark:text-slate-400"
@@ -193,7 +193,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
           <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
             艺术风格
           </label>
-          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-1.5 sm:overflow-visible sm:px-0 sm:pb-0">
+          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-1 sm:overflow-visible sm:px-0 sm:pb-0">
             {STYLE_PRESETS.map((item) => (
               <button
                 key={item.id}
@@ -201,7 +201,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
                 onClick={() => setStyle(item.id)}
                 disabled={isGenerating}
                 className={cn(
-                  "flex min-h-[66px] min-w-[88px] flex-col items-center justify-center rounded-lg border px-2 py-2.5 text-center transition hover:bg-slate-50 dark:hover:bg-white/5 sm:min-w-0",
+                  "flex min-h-[66px] min-w-[88px] flex-col items-center justify-center rounded-lg border px-2 py-1.5 text-center transition hover:bg-slate-50 dark:hover:bg-white/5 sm:min-h-[50px] sm:min-w-0",
                   style === item.id
                     ? "border-brand-500 bg-brand-50/50 text-brand-700 dark:border-brand-400 dark:bg-brand-950/20 dark:text-brand-300"
                     : "border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-slate-900 dark:text-slate-400"
@@ -213,7 +213,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
                 )}>
                   {item.icon}
                 </span>
-                <span className="text-[10px] font-medium leading-tight">{item.name}</span>
+                <span className="text-[10px] font-medium leading-tight sm:text-[9px]">{item.name}</span>
               </button>
             ))}
           </div>

@@ -747,7 +747,7 @@ function HomeInner() {
           {/* Left sidebar */}
           <aside
             className={cn(
-              "w-full flex-shrink-0 space-y-2 lg:h-full lg:w-[280px] lg:pr-1",
+              "w-full flex-shrink-0 space-y-2 lg:h-full lg:w-[280px] lg:overflow-y-auto lg:pr-1",
               activeTab === "image" && (imageUrl || isGeneratingImage || imageError) ? "order-2 lg:order-none" : "order-1 lg:order-none"
             )}
           >
