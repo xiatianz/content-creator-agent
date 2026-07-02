@@ -133,7 +133,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-slate-950 sm:p-4">
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-3">
         {/* Prompt Input */}
         <div>
           <div className="mb-2 flex items-center justify-between gap-2">
@@ -148,8 +148,8 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="描述你想生成的画面，例如：一个穿着太空服在火星上喝咖啡的可爱猫咪，写实风格，阳光明媚"
-            rows={4}
-            className="min-h-[132px] w-full resize-none rounded-lg border border-slate-200 bg-slate-50/50 p-3 text-sm leading-6 text-slate-800 outline-none transition placeholder:text-xs placeholder:leading-5 placeholder:text-slate-400 focus:border-brand-300 focus:bg-white focus:ring-2 focus:ring-brand-500/20 dark:border-white/10 dark:bg-slate-900/50 dark:text-slate-100 dark:focus:bg-slate-900 sm:min-h-[104px] sm:text-xs"
+            rows={3}
+            className="min-h-[132px] w-full resize-none rounded-lg border border-slate-200 bg-slate-50/50 p-3 text-sm leading-6 text-slate-800 outline-none transition placeholder:text-xs placeholder:leading-5 placeholder:text-slate-400 focus:border-brand-300 focus:bg-white focus:ring-2 focus:ring-brand-500/20 dark:border-white/10 dark:bg-slate-900/50 dark:text-slate-100 dark:focus:bg-slate-900 sm:min-h-[76px] sm:text-xs sm:p-2 sm:leading-5"
             disabled={isGenerating}
           />
         </div>
@@ -167,7 +167,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
                 onClick={() => setAspectRatio(item.id)}
                 disabled={isGenerating}
                 className={cn(
-                  "flex min-h-[46px] items-center gap-2 rounded-lg border p-2 text-left transition hover:bg-slate-50 dark:hover:bg-white/5 sm:min-h-[42px]",
+                  "flex min-h-[46px] items-center gap-2 rounded-lg border p-2 text-left transition hover:bg-slate-50 dark:hover:bg-white/5 sm:min-h-[36px] sm:p-1.5",
                   aspectRatio === item.id
                     ? "border-brand-500 bg-brand-50/50 text-brand-700 dark:border-brand-400 dark:bg-brand-950/20 dark:text-brand-300"
                     : "border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-slate-900 dark:text-slate-400"
@@ -180,8 +180,8 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
                   {item.icon}
                 </span>
                 <div className="min-w-0">
-                  <div className="truncate text-[11px] font-medium leading-none sm:text-[10px]">{item.label}</div>
-                  <div className="mt-1 text-[9px] text-slate-400 leading-none">{item.desc}</div>
+                  <div className="truncate text-[11px] font-medium leading-none sm:text-[10px] sm:leading-tight">{item.label}</div>
+                  <div className="mt-1 text-[9px] text-slate-400 leading-none sm:hidden">{item.desc}</div>
                 </div>
               </button>
             ))}
@@ -201,7 +201,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
                 onClick={() => setStyle(item.id)}
                 disabled={isGenerating}
                 className={cn(
-                  "flex min-h-[66px] min-w-[88px] flex-col items-center justify-center rounded-lg border px-2 py-1.5 text-center transition hover:bg-slate-50 dark:hover:bg-white/5 sm:min-h-[50px] sm:min-w-0",
+                  "flex min-h-[66px] min-w-[88px] flex-col items-center justify-center rounded-lg border px-2 py-1.5 text-center transition hover:bg-slate-50 dark:hover:bg-white/5 sm:min-h-[38px] sm:min-w-0 sm:py-1",
                   style === item.id
                     ? "border-brand-500 bg-brand-50/50 text-brand-700 dark:border-brand-400 dark:bg-brand-950/20 dark:text-brand-300"
                     : "border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-slate-900 dark:text-slate-400"
@@ -209,21 +209,22 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
               >
                 <span className={cn(
                   "mb-1.5",
-                  style === item.id ? "text-brand-600 dark:text-brand-400" : "text-slate-400"
+                  style === item.id ? "text-brand-600 dark:text-brand-400" : "text-slate-400",
+                  "sm:mb-0.5 sm:scale-90"
                 )}>
                   {item.icon}
                 </span>
-                <span className="text-[10px] font-medium leading-tight sm:text-[9px]">{item.name}</span>
+                <span className="text-[10px] font-medium leading-tight sm:text-[9px] sm:scale-95">{item.name}</span>
               </button>
             ))}
           </div>
         </div>
 
         {/* AI Prompt Optimizer Toggle */}
-        <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50/30 px-3 py-3 dark:border-white/5 dark:bg-slate-900/30">
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50/30 px-3 py-3 dark:border-white/5 dark:bg-slate-900/30 sm:py-2">
           <div className="flex min-w-0 flex-col">
             <span className="text-xs font-medium text-slate-700 dark:text-slate-200 sm:text-[11px]">AI 提示词深度润色</span>
-            <span className="mt-0.5 text-[10px] leading-4 text-slate-400 sm:text-[9px]">开启后会自动扩充主体、风格、光线和构图</span>
+            <span className="mt-0.5 text-[10px] leading-4 text-slate-400 sm:hidden">开启后会自动扩充主体、风格、光线和构图</span>
           </div>
           <button
             type="button"
