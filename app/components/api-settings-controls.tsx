@@ -113,7 +113,7 @@ export function ApiSettingsControls({ refreshKey = 0 }: ApiSettingsControlsProps
         type="button"
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "flex h-8 items-center gap-2 rounded-lg border px-2.5 text-xs font-medium shadow-sm transition",
+          "flex h-9 items-center gap-1.5 rounded-lg border px-2 text-[11px] font-medium shadow-sm transition sm:h-8 sm:gap-2 sm:px-2.5 sm:text-xs",
           localApiEnabled
             ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
             : "border-white/70 bg-white/70 text-slate-700 hover:bg-white dark:border-white/10 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20"
@@ -123,13 +123,13 @@ export function ApiSettingsControls({ refreshKey = 0 }: ApiSettingsControlsProps
       >
         <span
           className={cn(
-            "flex h-5 w-5 items-center justify-center rounded-full",
+            "flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full",
             localApiEnabled ? "bg-emerald-100 dark:bg-emerald-900/60" : "bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300"
           )}
         >
           {localApiEnabled ? <KeyIcon className="h-3.5 w-3.5" /> : <GaugeIcon className="h-3.5 w-3.5" />}
         </span>
-        <span className="whitespace-nowrap">
+        <span className="max-w-[92px] truncate whitespace-nowrap sm:max-w-none">
           {localApiEnabled ? "自有 API" : `今日剩余 ${usageLabel}`}
         </span>
         <ChevronIcon className={cn("h-3 w-3 transition-transform", open && "rotate-180")} />
@@ -144,9 +144,9 @@ export function ApiSettingsControls({ refreshKey = 0 }: ApiSettingsControlsProps
             onClick={() => setOpen(false)}
           />
           <div
-            className="fixed inset-x-0 bottom-0 z-[100] max-h-[82vh] overflow-y-auto rounded-t-2xl border-t border-slate-200 bg-white p-5 shadow-2xl dark:border-white/10 dark:bg-slate-950 md:absolute md:bottom-auto md:left-auto md:right-0 md:top-[calc(100%+0.5rem)] md:w-[380px] md:max-h-[85vh] md:rounded-xl md:border md:shadow-xl animate-in slide-in-from-bottom duration-200 md:animate-none"
+            className="fixed inset-x-3 bottom-3 z-[100] flex max-h-[calc(100dvh-1.5rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl animate-in slide-in-from-bottom duration-200 dark:border-white/10 dark:bg-slate-950 md:absolute md:bottom-auto md:left-auto md:right-0 md:top-[calc(100%+0.5rem)] md:w-[380px] md:max-h-[85vh] md:rounded-xl md:shadow-xl md:animate-none"
           >
-            <div className="mb-4 flex items-start justify-between gap-4">
+            <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-100 bg-white px-5 py-4 dark:border-white/5 dark:bg-slate-950">
               <div>
                 <h2 className="text-base font-semibold text-slate-950 dark:text-slate-50">API 设置</h2>
                 <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
@@ -163,7 +163,8 @@ export function ApiSettingsControls({ refreshKey = 0 }: ApiSettingsControlsProps
               </button>
             </div>
 
-            <form onSubmit={save} className="space-y-3">
+            <form onSubmit={save} className="flex min-h-0 flex-1 flex-col">
+              <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-4">
               <label className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm dark:border-white/10">
                 <input
                   type="checkbox"
@@ -241,8 +242,9 @@ export function ApiSettingsControls({ refreshKey = 0 }: ApiSettingsControlsProps
                   {status.text}
                 </p>
               )}
+              </div>
 
-              <div className="flex items-center justify-between gap-3 pt-2">
+              <div className="sticky bottom-0 flex items-center justify-between gap-3 border-t border-slate-100 bg-white px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] dark:border-white/5 dark:bg-slate-950 md:pb-4">
                 <Button type="button" variant="ghost" onClick={remove}>
                   删除
                 </Button>

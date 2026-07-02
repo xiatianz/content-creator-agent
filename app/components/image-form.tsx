@@ -132,19 +132,24 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
   );
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-slate-950">
+    <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-slate-950 sm:p-4">
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Prompt Input */}
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-            画面描述 (Prompt)
-          </label>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              画面描述
+            </label>
+            <span className="rounded-full bg-brand-50 px-2 py-1 text-[10px] font-medium text-brand-700 dark:bg-brand-950/40 dark:text-brand-300">
+              Prompt
+            </span>
+          </div>
           <textarea
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="描述你想生成的画面，例如：一个穿着太空服在火星上喝咖啡的可爱猫咪，写实风格，阳光明媚"
-            rows={3}
-            className="w-full rounded-lg border border-slate-200 bg-slate-50/50 p-3 text-xs text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-300 focus:bg-white focus:ring-2 focus:ring-brand-500/20 dark:border-white/10 dark:bg-slate-900/50 dark:text-slate-100 dark:focus:bg-slate-900"
+            rows={4}
+            className="min-h-[132px] w-full resize-none rounded-lg border border-slate-200 bg-slate-50/50 p-3 text-sm leading-6 text-slate-800 outline-none transition placeholder:text-xs placeholder:leading-5 placeholder:text-slate-400 focus:border-brand-300 focus:bg-white focus:ring-2 focus:ring-brand-500/20 dark:border-white/10 dark:bg-slate-900/50 dark:text-slate-100 dark:focus:bg-slate-900 sm:min-h-[104px] sm:text-xs"
             disabled={isGenerating}
           />
         </div>
@@ -162,7 +167,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
                 onClick={() => setAspectRatio(item.id)}
                 disabled={isGenerating}
                 className={cn(
-                  "flex items-center gap-2 rounded-lg border p-2 text-left transition hover:bg-slate-50 dark:hover:bg-white/5",
+                  "flex min-h-[54px] items-center gap-2 rounded-lg border p-2 text-left transition hover:bg-slate-50 dark:hover:bg-white/5",
                   aspectRatio === item.id
                     ? "border-brand-500 bg-brand-50/50 text-brand-700 dark:border-brand-400 dark:bg-brand-950/20 dark:text-brand-300"
                     : "border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-slate-900 dark:text-slate-400"
@@ -175,7 +180,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
                   {item.icon}
                 </span>
                 <div className="min-w-0">
-                  <div className="truncate text-[11px] font-medium leading-none">{item.label}</div>
+                  <div className="truncate text-[11px] font-medium leading-none sm:text-[10px]">{item.label}</div>
                   <div className="mt-1 text-[9px] text-slate-400 leading-none">{item.desc}</div>
                 </div>
               </button>
@@ -188,7 +193,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
           <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
             艺术风格
           </label>
-          <div className="grid grid-cols-3 gap-1.5">
+          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-1.5 sm:overflow-visible sm:px-0 sm:pb-0">
             {STYLE_PRESETS.map((item) => (
               <button
                 key={item.id}
@@ -196,7 +201,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
                 onClick={() => setStyle(item.id)}
                 disabled={isGenerating}
                 className={cn(
-                  "flex flex-col items-center justify-center rounded-lg border py-2.5 text-center transition hover:bg-slate-50 dark:hover:bg-white/5",
+                  "flex min-h-[66px] min-w-[88px] flex-col items-center justify-center rounded-lg border px-2 py-2.5 text-center transition hover:bg-slate-50 dark:hover:bg-white/5 sm:min-w-0",
                   style === item.id
                     ? "border-brand-500 bg-brand-50/50 text-brand-700 dark:border-brand-400 dark:bg-brand-950/20 dark:text-brand-300"
                     : "border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-slate-900 dark:text-slate-400"
@@ -208,31 +213,31 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
                 )}>
                   {item.icon}
                 </span>
-                <span className="text-[10px] font-medium leading-none">{item.name}</span>
+                <span className="text-[10px] font-medium leading-tight">{item.name}</span>
               </button>
             ))}
           </div>
         </div>
 
         {/* AI Prompt Optimizer Toggle */}
-        <div className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50/30 px-3 py-2 dark:border-white/5 dark:bg-slate-900/30">
-          <div className="flex flex-col">
-            <span className="text-[11px] font-medium text-slate-700 dark:text-slate-200">AI 提示词深度润色</span>
-            <span className="text-[9px] text-slate-400">自动扩充优化为更精美的艺术提示词</span>
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50/30 px-3 py-3 dark:border-white/5 dark:bg-slate-900/30">
+          <div className="flex min-w-0 flex-col">
+            <span className="text-xs font-medium text-slate-700 dark:text-slate-200 sm:text-[11px]">AI 提示词深度润色</span>
+            <span className="mt-0.5 text-[10px] leading-4 text-slate-400 sm:text-[9px]">开启后会自动扩充主体、风格、光线和构图</span>
           </div>
           <button
             type="button"
             onClick={() => setOptimize(!optimize)}
             disabled={isGenerating}
             className={cn(
-              "relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none",
+              "relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none sm:h-5 sm:w-9",
               optimize ? "bg-brand-600 dark:bg-brand-500" : "bg-slate-200 dark:bg-slate-800"
             )}
           >
             <span
               className={cn(
-                "pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out",
-                optimize ? "translate-x-4" : "translate-x-0"
+                "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out sm:h-4 sm:w-4",
+                optimize ? "translate-x-5 sm:translate-x-4" : "translate-x-0"
               )}
             />
           </button>
@@ -243,7 +248,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
           <button
             type="button"
             onClick={() => setShowAdvanced(!showAdvanced)}
-            className="flex items-center gap-1 text-[10px] font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
+            className="flex h-9 items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 sm:h-auto sm:text-[10px]"
           >
             <svg
               className={cn("h-3 w-3 transition-transform", showAdvanced && "rotate-90")}
@@ -277,12 +282,12 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
         </div>
 
         {/* Generate / Stop Button */}
-        <div className="pt-2">
+        <div className="sticky bottom-2 z-10 pt-2 sm:static">
           {isGenerating ? (
             <Button
               type="button"
               onClick={onStop}
-              className="w-full bg-red-600 text-white hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-800"
+              className="h-12 w-full bg-red-600 text-white hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-800 sm:h-10"
             >
               <span className="flex items-center justify-center gap-2">
                 <svg className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -296,7 +301,7 @@ export function ImageForm({ onGenerate, onStop, isGenerating }: ImageFormProps) 
             <Button
               type="submit"
               disabled={!prompt.trim()}
-              className="w-full bg-brand-600 text-white hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 disabled:opacity-50"
+              className="h-12 w-full bg-brand-600 text-white hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 disabled:opacity-50 sm:h-10"
             >
               <span className="flex items-center justify-center gap-1.5">
                 <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>

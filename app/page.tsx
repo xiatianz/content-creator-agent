@@ -615,7 +615,7 @@ function HomeInner() {
     <div className="min-h-screen text-slate-900 dark:text-slate-100 lg:h-screen lg:overflow-hidden">
       {/* Toast notification (top-right) */}
       {toastMessage && (
-        <div className="fixed top-4 right-4 z-[100] animate-in slide-in-from-top-2 fade-in duration-300">
+        <div className="fixed inset-x-3 top-3 z-[100] animate-in slide-in-from-top-2 fade-in duration-300 sm:inset-x-auto sm:right-4 sm:top-4">
           <div className={cn(
             "flex items-start gap-2 rounded-lg border px-4 py-3 shadow-lg max-w-sm",
             toastMessage.type === 'error'
@@ -659,24 +659,28 @@ function HomeInner() {
         </div>
       )}
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-white/70 bg-white/70 shadow-[0_12px_35px_rgba(15,23,42,0.08)] backdrop-blur-2xl dark:border-white/10 dark:bg-slate-950/60 dark:shadow-[0_12px_35px_rgba(0,0,0,0.25)]">
-        <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between px-4">
-          <div className="flex items-center gap-3">
-            <BrandMark className="h-9 w-9" />
+      <header className="sticky top-0 z-50 border-b border-white/70 bg-white/80 shadow-[0_12px_35px_rgba(15,23,42,0.08)] backdrop-blur-2xl dark:border-white/10 dark:bg-slate-950/75 dark:shadow-[0_12px_35px_rgba(0,0,0,0.25)]">
+        <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-2 px-3 sm:px-4">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <BrandMark className="h-8 w-8 flex-shrink-0 sm:h-9 sm:w-9" />
             <div className="min-w-0">
-              <h1 className="text-lg font-semibold leading-5 tracking-normal text-slate-950 dark:text-slate-50">
+              <h1 className="truncate text-base font-semibold leading-5 tracking-normal text-slate-950 dark:text-slate-50 sm:text-lg">
                 {t.title}
                 <span className="sr-only">声波小站</span>
               </h1>
-              <p className="mt-0.5 text-[11px] font-medium leading-3 text-brand-700 dark:text-brand-300">
+              <p className="mt-0.5 hidden text-[11px] font-medium leading-3 text-brand-700 dark:text-brand-300 min-[390px]:block">
                 {(t as any).subtitle}
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-3">
-            <TokenUsage inputTokens={tokenUsage.input} outputTokens={tokenUsage.output} />
+          <div className="flex flex-shrink-0 items-center gap-1.5 sm:gap-2 md:gap-3">
+            <div className="hidden md:block">
+              <TokenUsage inputTokens={tokenUsage.input} outputTokens={tokenUsage.output} />
+            </div>
             <ApiSettingsControls refreshKey={usageRefreshKey} />
-            <LanguageToggle />
+            <div className="hidden sm:block">
+              <LanguageToggle />
+            </div>
           </div>
         </div>
       </header>
@@ -704,14 +708,14 @@ function HomeInner() {
           </div>
         </div>
       )}
-      <div className="mx-auto box-border max-w-[1600px] px-4 py-3 lg:h-[calc(100vh-4.75rem)] lg:overflow-hidden flex flex-col gap-3">
+      <div className="mx-auto box-border max-w-[1600px] px-3 py-3 sm:px-4 lg:h-[calc(100vh-4.75rem)] lg:overflow-hidden flex flex-col gap-3">
         {/* Tab Switcher */}
-        <div className="flex-shrink-0 flex items-center justify-between border-b border-slate-200/60 dark:border-white/5 pb-2">
-          <div className="flex bg-slate-100 dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200/55 dark:border-white/5">
+        <div className="flex-shrink-0 border-b border-slate-200/60 pb-2 dark:border-white/5">
+          <div className="grid grid-cols-2 rounded-xl border border-slate-200/70 bg-slate-100 p-1 dark:border-white/5 dark:bg-slate-900 sm:inline-grid">
             <button
               onClick={() => setActiveTab("image")}
               className={cn(
-                "flex items-center gap-1.5 px-4 py-1.5 rounded-md text-xs font-semibold transition",
+                "flex h-10 items-center justify-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition sm:h-8 sm:justify-start sm:py-1.5",
                 activeTab === "image"
                   ? "bg-white text-brand-700 shadow-sm dark:bg-slate-950 dark:text-brand-300"
                   : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
@@ -725,7 +729,7 @@ function HomeInner() {
             <button
               onClick={() => setActiveTab("text")}
               className={cn(
-                "flex items-center gap-1.5 px-4 py-1.5 rounded-md text-xs font-semibold transition",
+                "flex h-10 items-center justify-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition sm:h-8 sm:justify-start sm:py-1.5",
                 activeTab === "text"
                   ? "bg-white text-brand-700 shadow-sm dark:bg-slate-950 dark:text-brand-300"
                   : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
@@ -739,9 +743,14 @@ function HomeInner() {
           </div>
         </div>
 
-        <div className="flex-1 min-h-0 flex flex-col gap-4 lg:h-full lg:flex-row">
+        <div className="flex-1 min-h-0 flex flex-col gap-3 lg:h-full lg:flex-row lg:gap-4">
           {/* Left sidebar */}
-          <aside className="w-full flex-shrink-0 space-y-2 lg:h-full lg:w-[280px] lg:pr-1">
+          <aside
+            className={cn(
+              "w-full flex-shrink-0 space-y-2 lg:h-full lg:w-[280px] lg:pr-1",
+              activeTab === "image" && (imageUrl || isGeneratingImage || imageError) ? "order-2 lg:order-none" : "order-1 lg:order-none"
+            )}
+          >
             {activeTab === "image" ? (
               <ImageForm
                 onGenerate={handleGenerateImage}
@@ -757,7 +766,12 @@ function HomeInner() {
           </aside>
 
           {/* Main content */}
-          <main className="flex-1 min-w-0 space-y-3 lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:overflow-hidden">
+          <main
+            className={cn(
+              "flex-1 min-w-0 space-y-3 lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:overflow-hidden",
+              activeTab === "image" && (imageUrl || isGeneratingImage || imageError) ? "order-1 lg:order-none" : "order-2 lg:order-none"
+            )}
+          >
             {activeTab === "image" ? (
               <ImageCanvas
                 url={imageUrl}
@@ -816,7 +830,7 @@ function HomeInner() {
           </main>
 
           {/* Right sidebar */}
-          <aside className="w-full flex-shrink-0 space-y-3 lg:h-full lg:w-[300px] lg:overflow-y-auto lg:pl-1">
+          <aside className="order-3 w-full flex-shrink-0 space-y-3 lg:order-none lg:h-full lg:w-[300px] lg:overflow-y-auto lg:pl-1">
             {activeTab === "image" ? (
               <ImageHistory
                 onLoadItem={handleLoadHistoryImage}

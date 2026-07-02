@@ -79,17 +79,17 @@ export function ImageHistory({ onLoadItem, currentItemId, newItem }: ImageHistor
 
   if (items.length === 0) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-slate-950">
-        <h3 className="text-xs font-semibold text-slate-800 dark:text-slate-200 mb-2">生成历史</h3>
-        <p className="py-6 text-center text-[10px] text-slate-400">暂无生图记录</p>
+      <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-slate-950 sm:p-4">
+        <h3 className="mb-2 text-xs font-semibold text-slate-800 dark:text-slate-200">生成历史</h3>
+        <p className="py-6 text-center text-[11px] text-slate-400">暂无生图记录</p>
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-slate-950">
+    <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-slate-950 sm:p-4">
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+        <h3 className="flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
           <svg className="h-3.5 w-3.5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
@@ -100,13 +100,13 @@ export function ImageHistory({ onLoadItem, currentItemId, newItem }: ImageHistor
         </h3>
         <button
           onClick={handleClearAll}
-          className="text-[10px] text-slate-400 hover:text-red-500 transition"
+          className="flex h-8 items-center rounded-lg px-2 text-[11px] text-slate-400 transition hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/20"
         >
           清空
         </button>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 max-h-[320px] overflow-y-auto pr-1">
+      <div className="-mx-1 grid auto-cols-[104px] grid-flow-col gap-2 overflow-x-auto px-1 pb-1 md:mx-0 md:max-h-[320px] md:grid-flow-row md:grid-cols-3 md:auto-cols-auto md:overflow-y-auto md:overflow-x-hidden md:px-0 md:pr-1">
         {items.map((item) => (
           <div
             key={item.id}
@@ -131,7 +131,7 @@ export function ImageHistory({ onLoadItem, currentItemId, newItem }: ImageHistor
             {/* Delete button */}
             <button
               onClick={(e) => handleDelete(item.id, e)}
-              className="absolute right-1 top-1 hidden h-4 w-4 items-center justify-center rounded bg-black/60 text-white backdrop-blur-[2px] transition hover:bg-red-600 group-hover:flex"
+              className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded bg-black/60 text-sm leading-none text-white backdrop-blur-[2px] transition hover:bg-red-600 md:hidden md:h-4 md:w-4 md:text-xs md:group-hover:flex"
               title="删除此记录"
             >
               &times;
